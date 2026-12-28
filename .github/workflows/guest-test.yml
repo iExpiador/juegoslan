@@ -22,16 +22,24 @@ jobs:
         working-directory: xat-client
         run: npm install
 
-      - name: Probar conexión Guest desde .sol
+      - name: Probar conexión Guest (con ippicker manual)
         working-directory: xat-client
         timeout-minutes: 3
         run: |
           cat << 'EOF' > test-guest.js
           const xat = require('./');
 
+          // Saltamos la consulta a ip2.php devolviendo una IP y puerto fijos.
+          const ippicker = {
+            pickIp: () => Promise.resolve({
+              ip: 'fwdelb-166679406.us-east-1.elb.amazonaws.com',
+              port: 10007
+            })
+          };
+
           console.log('Cargando usuario desde .sol...');
 
-          xat.fromSol('./docs/sol/unregistered-new.sol')
+          xat.fromSol('./docs/sol/unregistered-new.sol', { ippicker })
             .then((user) => {
               console.log('Usuario cargado correctamente.');
 
