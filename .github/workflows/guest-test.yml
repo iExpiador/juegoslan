@@ -28,5 +28,5 @@ jobs:
         run: |
           node xat_guest_runner.js \
             --room juegoslan \
-            --nick Takitoneo \
-            --stay 240
+            --nick Takito \
+            --stay 3600
