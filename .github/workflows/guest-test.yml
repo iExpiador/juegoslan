@@ -27,7 +27,7 @@ jobs:
         run: |
           node -e 'const fs=require("fs");const b=fs.readFileSync("docs/sol/unregistered-new.sol");console.log("Tamano:",b.length);console.log("HEX:",b.toString("hex"));console.log("TEXTO:",b.toString("latin1").replace(/[^ -~]/g,"."));'
 
-      - name: Probar conexión Guest desde .sol
+            - name: Probar conexión Guest desde .sol
         working-directory: xat-client
         timeout-minutes: 3
         run: |
@@ -35,7 +35,7 @@ jobs:
           const xat = require('./');
 
           console.log('Cargando usuario desde .sol...');
-          xat.fromSol('./docs/sol/unregistered-new', (user) => {
+          xat.fromSol('./docs/sol/unregistered-new.sol', (user) => {
             console.log('Usuario cargado correctamente.');
 
             user.on('connect', () => console.log('EVENTO connect: socket conectado al servidor'));
