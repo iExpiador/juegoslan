@@ -1,4 +1,4 @@
-name: Xat Guest Test
+name: Xat Guest Test (0szaby0-lab)
 
 on:
   workflow_dispatch:
@@ -15,51 +15,18 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Descargar xat-client
-        run: git clone --depth 1 https://github.com/huumanoid/xat-client.git xat-client
+      - name: Clonar xat-bot
+        run: git clone https://github.com/0szaby0-lab/xat-bot.git xat-bot
 
       - name: Instalar dependencias
-        working-directory: xat-client
+        working-directory: xat-bot
         run: npm install
 
-      - name: Probar conexión Guest (con ippicker manual)
-        working-directory: xat-client
-        timeout-minutes: 3
+      - name: Probar un Guest individual
+        working-directory: xat-bot
+        timeout-minutes: 5
         run: |
-          cat << 'EOF' > test-guest.js
-          const xat = require('./');
-
-          // Saltamos la consulta a ip2.php devolviendo una IP y puerto fijos.
-          const ippicker = {
-            pickIp: () => Promise.resolve({
-              ip: 'fwdelb-166679406.us-east-1.elb.amazonaws.com',
-              port: 10007
-            })
-          };
-
-          console.log('Cargando usuario desde .sol...');
-
-          xat.fromSol('./docs/sol/unregistered-new.sol', { ippicker })
-            .then((user) => {
-              console.log('Usuario cargado correctamente.');
-
-              user.on('connect', () => console.log('EVENTO connect: socket conectado al servidor'));
-              user.on('close', () => console.log('EVENTO close: conexión cerrada'));
-              user.on('error', (err) => console.log('EVENTO error:', err && err.message ? err.message : err));
-              user.on('captcha', (data) => console.log('EVENTO captcha:', JSON.stringify(data)));
-              user.on('send', (data) => console.log('ENVIADO:', data && data.xml ? data.xml : JSON.stringify(data)));
-              user.on('data', (data) => console.log('RECIBIDO:', JSON.stringify(data)));
-
-              console.log('Llamando a user.connect()...');
-              user.connect();
-            })
-            .catch((err) => {
-              console.error('Error al cargar .sol:', err);
-            });
-
-          setTimeout(() => {
-            console.log('Fin de la prueba: 90 segundos transcurridos.');
-            process.exit(0);
-          }, 90000);
-          EOF
-          node test-guest.js
+          node xat_guest_runner.js \
+            --room TestRadio42 \
+            --nick TestGuest \
+            --stay 120
