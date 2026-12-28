@@ -27,6 +27,6 @@ jobs:
         timeout-minutes: 5
         run: |
           node xat_guest_runner.js \
-            --room TestRadio42 \
-            --nick TestGuest \
-            --stay 120
+            --room neoanime \
+            --nick Takitoneo \
+            --stay 240
