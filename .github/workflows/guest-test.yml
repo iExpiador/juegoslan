@@ -35,3 +35,10 @@ jobs:
           else
             echo "No se encontró unregistered-new."
           fi
+- name: Inspeccionar unregistered-new.sol
+        run: |
+          file docs/sol/unregistered-new.sol
+          echo "--- HEX ---"
+          xxd docs/sol/unregistered-new.sol
+          echo "--- STRINGS ---"
+          strings docs/sol/unregistered-new.sol
