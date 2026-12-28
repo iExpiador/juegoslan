@@ -35,10 +35,14 @@ jobs:
           else
             echo "No se encontró unregistered-new."
           fi
-- name: Inspeccionar unregistered-new.sol
+- name: Inspeccionar unregistered-new.sol con Node
         run: |
-          file docs/sol/unregistered-new.sol
-          echo "--- HEX ---"
-          xxd docs/sol/unregistered-new.sol
-          echo "--- STRINGS ---"
-          strings docs/sol/unregistered-new.sol
+          node -e "
+            const fs = require('fs');
+            const buf = fs.readFileSync('docs/sol/unregistered-new.sol');
+            console.log('Tamaño:', buf.length, 'bytes');
+            console.log('--- HEX (primeros 200 bytes) ---');
+            console.log(buf.slice(0, 200).toString('hex'));
+            console.log('--- TEXTO LEGIBLE ---');
+            console.log(buf.toString('latin1').replace(/[^\x20-\x7E]/g, '.'));
+          "
