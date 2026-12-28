@@ -23,5 +23,6 @@ jobs:
         run: npm install
 
       - name: Inspeccionar archivo sol
+        working-directory: xat-client
         run: |
           node -e 'const fs=require("fs");const b=fs.readFileSync("docs/sol/unregistered-new.sol");console.log("Tamano:",b.length);console.log("HEX:",b.toString("hex"));console.log("TEXTO:",b.toString("latin1").replace(/[^ -~]/g,"."));'
