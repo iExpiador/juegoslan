@@ -1,0 +1,37 @@
+
+name: Xat Guest Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Preparar entorno
+        uses: actions/checkout@v6
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Descargar xat-client
+        run: git clone --depth 1 https://github.com/huumanoid/xat-client.git xat-client
+
+      - name: Instalar dependencias
+        working-directory: xat-client
+        run: npm install
+
+      - name: Revisar archivos Guest
+        working-directory: xat-client
+        run: |
+          echo "Contenido de docs/sol:"
+          ls -la docs/sol
+          echo "Comprobando archivo de ejemplo:"
+          if [ -e docs/sol/unregistered-new ]; then
+            echo "Archivo unregistered-new encontrado."
+          else
+            echo "No se encontró unregistered-new."
+          fi
