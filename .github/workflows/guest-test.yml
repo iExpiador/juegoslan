@@ -30,19 +30,24 @@ jobs:
           const xat = require('./');
 
           console.log('Cargando usuario desde .sol...');
-          xat.fromSol('./docs/sol/unregistered-new.sol', (user) => {
-            console.log('Usuario cargado correctamente.');
 
-            user.on('connect', () => console.log('EVENTO connect: socket conectado al servidor'));
-            user.on('close', () => console.log('EVENTO close: conexión cerrada'));
-            user.on('error', (err) => console.log('EVENTO error:', err && err.message ? err.message : err));
-            user.on('captcha', (data) => console.log('EVENTO captcha:', JSON.stringify(data)));
-            user.on('send', (data) => console.log('ENVIADO:', data && data.xml ? data.xml : JSON.stringify(data)));
-            user.on('data', (data) => console.log('RECIBIDO:', JSON.stringify(data)));
+          xat.fromSol('./docs/sol/unregistered-new.sol')
+            .then((user) => {
+              console.log('Usuario cargado correctamente.');
 
-            console.log('Llamando a user.connect()...');
-            user.connect();
-          });
+              user.on('connect', () => console.log('EVENTO connect: socket conectado al servidor'));
+              user.on('close', () => console.log('EVENTO close: conexión cerrada'));
+              user.on('error', (err) => console.log('EVENTO error:', err && err.message ? err.message : err));
+              user.on('captcha', (data) => console.log('EVENTO captcha:', JSON.stringify(data)));
+              user.on('send', (data) => console.log('ENVIADO:', data && data.xml ? data.xml : JSON.stringify(data)));
+              user.on('data', (data) => console.log('RECIBIDO:', JSON.stringify(data)));
+
+              console.log('Llamando a user.connect()...');
+              user.connect();
+            })
+            .catch((err) => {
+              console.error('Error al cargar .sol:', err);
+            });
 
           setTimeout(() => {
             console.log('Fin de la prueba: 90 segundos transcurridos.');
