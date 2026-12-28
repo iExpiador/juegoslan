@@ -26,3 +26,32 @@ jobs:
         working-directory: xat-client
         run: |
           node -e 'const fs=require("fs");const b=fs.readFileSync("docs/sol/unregistered-new.sol");console.log("Tamano:",b.length);console.log("HEX:",b.toString("hex"));console.log("TEXTO:",b.toString("latin1").replace(/[^ -~]/g,"."));'
+
+      - name: Probar conexión Guest desde .sol
+        working-directory: xat-client
+        timeout-minutes: 3
+        run: |
+          cat << 'EOF' > test-guest.js
+          const xat = require('./');
+
+          console.log('Cargando usuario desde .sol...');
+          xat.fromSol('./docs/sol/unregistered-new', (user) => {
+            console.log('Usuario cargado correctamente.');
+
+            user.on('connect', () => console.log('EVENTO connect: socket conectado al servidor'));
+            user.on('close', () => console.log('EVENTO close: conexión cerrada'));
+            user.on('error', (err) => console.log('EVENTO error:', err && err.message ? err.message : err));
+            user.on('captcha', (data) => console.log('EVENTO captcha:', JSON.stringify(data)));
+            user.on('send', (data) => console.log('ENVIADO:', data && data.xml ? data.xml : JSON.stringify(data)));
+            user.on('data', (data) => console.log('RECIBIDO:', JSON.stringify(data)));
+
+            console.log('Llamando a user.connect()...');
+            user.connect();
+          });
+
+          setTimeout(() => {
+            console.log('Fin de la prueba: 90 segundos transcurridos.');
+            process.exit(0);
+          }, 90000);
+          EOF
+          node test-guest.js
